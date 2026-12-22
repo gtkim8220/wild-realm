@@ -1,0 +1,8 @@
+{
+  "name": "wild-realm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "와일드 렐름 - 잠든 왕관의 땅 (3D 오픈월드 모험 게임)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" }
+}
