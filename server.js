@@ -14,6 +14,7 @@ const server = http.createServer((req, res) => {
   if (url.pathname === "/healthz") { res.writeHead(200, { "content-type": "text/plain" }); return res.end("ok"); }
   let file;
   try { file = path.normalize(path.join(PUBLIC, decodeURIComponent(url.pathname))); } catch { res.writeHead(400); return res.end(); }
+  if (file.includes("\0")) { res.writeHead(400); return res.end(); } // 널 문자(%00)가 든 주소는 readFile 이 예외를 던져 서버가 꺼져요
   if (file !== PUBLIC && !file.startsWith(PUBLIC + path.sep)) { res.writeHead(403); return res.end(); }
   if (url.pathname.endsWith("/")) file = path.join(file, "index.html");
   fs.readFile(file, (err, buf) => {
